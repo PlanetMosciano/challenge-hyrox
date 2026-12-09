@@ -83,7 +83,7 @@ const num=v=>{ if(v===""||v==null) return null; const n=Number(String(v).replace
 const AM=[{k:"a1",f:[["farmer","farmer"],["run","run"]]},{k:"a2",f:[["giri","skround"],["cal","cal"],["burpee","burpee"]]},{k:"a3",f:[["row","run"]]},{k:"a4",f:[["plank","plank"],["thr","thr"]]},{k:"a5",f:[["run","run"]]}];
 let R={athletes:[],scoring:{},event:{},updated:null};
 try{ R=Object.assign(R, JSON.parse(document.getElementById("results").textContent)); }catch(e){}
-const S=Object.assign({run:10,farmer:4,cal:1.5,burpee:2,plank:0.6,thr:1.5}, R.scoring||{});
+const S=Object.assign({run:10,farmer:4.8,cal:1.5,burpee:2,plank:0.6,thr:1.5}, R.scoring||{});
 const up=(u,v)=>u==="run"?v*S.run/100:u==="skround"?v*(20*S.cal+10*S.burpee):v*(S[u]||0);
 function score(a){ const per=AM.map(am=>{ const d=a[am.k]; if(!d) return null; let any=false,s=0; am.f.forEach(([k,u])=>{ const v=d[k]; if(typeof v==="number"&&isFinite(v)){any=true;s+=up(u,v);} }); return any?r1(s):null; });
   return {per, done:per.filter(p=>p!=null).length, total:r1(per.reduce((s,p)=>s+(p||0),0)), tb:per[4]||0}; }
